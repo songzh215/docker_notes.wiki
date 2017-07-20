@@ -35,10 +35,24 @@ Docker Image
 
 2. overlayfs driver
 
- > If you use OverlayFS, use the overlay2 driver rather than the overlay driver, because it is more efficient in terms of inode utilization.   
+ > If you use OverlayFS, use the overlay2 driver rather than the overlay driver, because it is more efficient in terms of inode utilization.  
 
     overlayfs，底层 lowerdir，上层upperdir，通过merged提供统一视图。  
     overlayfs只能使用单层，因此如果镜像由多层构成，就需要通过硬链来将多层合成一层。  
     >  the overlay2 driver natively supports up to 128 lower OverlayFS layers.  
 
-    **镜像与容器在磁盘上是怎样存储的呢？**
+
+    **镜像与容器在磁盘上是怎样存储的呢？**  
+
+```
+root@zac-PC:/var/lib# docker  pull ubuntu:latest
+latest: Pulling from library/ubuntu
+75c416ea735c: Pull complete
+c6ff40b6d658: Pull complete
+a7050fc1f338: Pull complete
+f0ffb5cf6ba9: Pull complete
+be232718519c: Pull complete
+```  
+
+下载了包含五层的镜像。
+
